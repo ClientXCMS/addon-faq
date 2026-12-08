@@ -43,6 +43,9 @@ return [
         'disabled_description' => 'Les votes d\'utilité pour cette FAQ sont actuellement désactivés. Activez-les dans les paramètres pour commencer à collecter des avis.',
         'description' => 'Synthèse des votes oui / non laissés par les clients.',
     ],
+    'bouton' => [
+        'update' => 'Mettre à jour',
+    ],
     'client' => [
         'title' => 'FAQ',
         'description' => 'Réponses aux questions les plus fréquemment posées.',
