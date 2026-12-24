@@ -1,13 +1,12 @@
 <?php
 
-use App\Addons\Faq\Controllers\Admin\FaqController;
 use App\Addons\Faq\Controllers\Admin\FaqCategoryController;
+use App\Addons\Faq\Controllers\Admin\FaqController;
 
 Route::get('/', [FaqController::class, 'index'])->name('index');
 
 Route::get('/create', [FaqController::class, 'create'])->name('create');
 Route::post('/store', [FaqController::class, 'store'])->name('store');
-Route::post('/faq/{faq}/translations', [FaqController::class, 'translations'])->name('translations');
 
 // Category routes — must be before /{faq} to avoid wildcard capture
 Route::prefix('categories')->name('categories.')->group(function () {

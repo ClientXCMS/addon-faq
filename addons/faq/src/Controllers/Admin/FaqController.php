@@ -41,6 +41,7 @@ class FaqController extends AbstractCrudController
 
     public function destroy(Faq $faq): RedirectResponse
     {
+        $this->checkPermission('delete');
         $faq->delete();
         ThemeManager::clearCache();
 
@@ -49,6 +50,7 @@ class FaqController extends AbstractCrudController
 
     public function store(Request $request)
     {
+        $this->checkPermission('create');
         $validSectionKeys = array_keys(Faq::getAvailableSections());
 
         $data = $request->validate([
@@ -77,6 +79,7 @@ class FaqController extends AbstractCrudController
 
     public function show(Faq $faq)
     {
+        $this->checkPermission('show');
         $groups = Group::orderBy('name')->pluck('name', 'id')->toArray();
         $products = Product::orderBy('name')->pluck('name', 'id')->toArray();
         $categories = FaqCategory::ordered()->pluck('name', 'id')->toArray();
@@ -97,6 +100,7 @@ class FaqController extends AbstractCrudController
     }
     public function update(Request $request, Faq $faq)
     {
+        $this->checkPermission('update');
         $validSectionKeys = array_keys(Faq::getAvailableSections());
 
         $data = $request->validate([

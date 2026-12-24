@@ -1,6 +1,9 @@
 <?php
 
 return [
+    'permissions' => [
+        'manage_faqs' => 'Manage the FAQ',
+    ],
     'settings' => [
         'title' => 'FAQ',
         'description' => 'Manage your FAQs.',

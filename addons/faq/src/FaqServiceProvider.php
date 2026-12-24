@@ -14,7 +14,12 @@ class FaqServiceProvider extends BaseAddonServiceProvider
 {
     protected string $uuid = "faq";
     protected string $name = 'faq';
-    protected string $version = '1.0.0';
+    protected string $version = '1.2';
+
+    protected function adminPermission(): string
+    {
+        return 'admin.manage_faqs';
+    }
 
     /**
      * Register application services.
@@ -51,7 +56,7 @@ class FaqServiceProvider extends BaseAddonServiceProvider
             'faq::messages.settings.description',
             'bi bi-gear',
             [FaqController::class, 'index'],
-            'admin.settings.manage'
+            'admin.manage_faqs'
         );
     }
 
