@@ -17,11 +17,14 @@ class FaqSettingsController extends Controller
 
     public function settings()
     {
+        staff_aborts_permission('admin.manage_faqs');
+
         return redirect()->route('admin.faq.index');
     }
 
     public function update(Request $request)
     {
+        staff_aborts_permission('admin.manage_faqs');
         $request->validate([
             'faq_usefulness_enabled' => ['nullable'],
         ]);

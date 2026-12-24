@@ -1,0 +1,7 @@
+[
+    {
+        "name": "admin.manage_faqs",
+        "label": "faq::messages.permissions.manage_faqs",
+        "group": "permissions.technical"
+    }
+]

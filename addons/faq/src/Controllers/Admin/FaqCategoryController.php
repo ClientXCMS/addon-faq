@@ -33,6 +33,7 @@ class FaqCategoryController extends AbstractCrudController
 
     public function destroy(FaqCategory $category): RedirectResponse
     {
+        $this->checkPermission('delete');
         $category->delete();
         ThemeManager::clearCache();
 
@@ -41,6 +42,7 @@ class FaqCategoryController extends AbstractCrudController
 
     public function store(Request $request)
     {
+        $this->checkPermission('create');
         $data = $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'slug' => ['nullable', 'string', 'max:255', 'unique:faq_categories,slug'],
@@ -63,6 +65,7 @@ class FaqCategoryController extends AbstractCrudController
 
     public function update(Request $request, FaqCategory $category)
     {
+        $this->checkPermission('update');
         $data = $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'slug' => ['nullable', 'string', 'max:255', 'unique:faq_categories,slug,' . $category->id],
@@ -85,6 +88,7 @@ class FaqCategoryController extends AbstractCrudController
 
     public function show(FaqCategory $category)
     {
+        $this->checkPermission('show');
         $category->loadCount('faqs');
 
         return $this->showView([
