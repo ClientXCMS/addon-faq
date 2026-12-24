@@ -78,7 +78,7 @@
                   {{ $faq->trans('title') }}
                 </h3>
                 <p class="mt-2 text-gray-600 leading-relaxed dark:text-neutral-400">
-                  {!! nl2br($faq->trans('answer')) !!}
+                  {!! $faq->answerHtml() !!}
                 </p>
 
                 @if($usefulnessEnabled)
@@ -131,7 +131,7 @@
                     {{ $faq->trans('title') }}
                   </h3>
                   <p class="text-sm text-gray-600 leading-relaxed dark:text-neutral-400">
-                    {!! nl2br($faq->trans('answer')) !!}
+                    {!! $faq->answerHtml() !!}
                   </p>
                 </div>
               </div>
